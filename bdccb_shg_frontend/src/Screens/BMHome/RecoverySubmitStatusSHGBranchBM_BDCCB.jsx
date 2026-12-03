@@ -203,7 +203,8 @@ function RecoverySubmitStatusSHGBranchBM_BDCCB() {
 					console.log(res?.data?.data, 'fffffffffffffffffffffff');
 					setBranches(res.data.data.map((item) => ({
 						code: item.branch_id,
-						name: `${item.branch_name} (${item.branch_id})`,
+						// name: `${item.branch_name} (${item.branch_id})`,
+						name: item.branch_name,
 					}))
 					)
 

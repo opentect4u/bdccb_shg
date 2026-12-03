@@ -449,7 +449,8 @@ function LoanTransactionReport() {
 
 		const list = sorted.map((item) => ({
 			code: String(item.code),
-			name: item.code ? `${item.code} - ${item.name}` : item.name,
+			// name: item.code ? `${item.code} - ${item.name}` : item.name,
+			name: item.name,
 		}))
 
 		return [{ code: "", name: "Select Branch" }, ...list]
@@ -1202,9 +1203,10 @@ function LoanTransactionReport() {
 					String(item?.trans_no || "N/A"),
 					item?.trans_date ? moment(item.trans_date).format("DD/MM/YYYY") : "N/A",
 					...(showSocietyNameCol ? [
-						item?.branch_shg_id
-							? `${item?.branch_shg_name || item?.pacs_name || "N/A"} (${item.branch_shg_id})`
-							: String(item?.branch_shg_name || item?.pacs_name || "N/A")
+						// item?.branch_shg_id
+						// 	? `${item?.branch_shg_name || item?.pacs_name || "N/A"} (${item.branch_shg_id})`
+						// 	: String(item?.branch_shg_name || item?.pacs_name || "N/A")
+						String(item?.branch_shg_name || item?.pacs_name || "N/A")
 					] : []),
 					groupCodeName,
 					...(showCcbLoanIdCol ? [String(item?.ccb_loan_id || "N/A")] : []),
@@ -1226,9 +1228,10 @@ function LoanTransactionReport() {
 					Number(item?.current_balance !== undefined ? item.current_balance : (item?.outstanding_amt || 0)),
 				]
 			} else {
-				const branchSocName = item?.branch_shg_name_with_id || (item?.branch_shg_name
-					? `${item.branch_shg_name} (${item.branch_shg_id})`
-					: "N/A")
+				// const branchSocName = item?.branch_shg_name_with_id || (item?.branch_shg_name
+				// 	? `${item.branch_shg_name} (${item.branch_shg_id})`
+				// 	: "N/A")
+				const branchSocName = item?.branch_shg_name || item?.pacs_name || "N/A"
 
 				rowData = [
 					index + 1,
@@ -1310,7 +1313,7 @@ function LoanTransactionReport() {
 				<td style="text-align: center;">${idx + 1}</td>
 				<td style="text-align: center; font-family: monospace; font-weight: bold;">${item?.trans_no || "N/A"}</td>
 				<td style="text-align: center; font-family: monospace;">${item?.trans_date ? moment(item.trans_date).format("DD/MM/YYYY") : "N/A"}</td>
-				${showSocietyNameCol ? `<td style="font-weight: 600; max-width: 220px; white-space: normal; line-height: 1.3;">${item?.branch_shg_name || item?.pacs_name || "N/A"}${item?.branch_shg_id ? ` (${item.branch_shg_id})` : ""}</td>` : ""}
+				${showSocietyNameCol ? `<td style="font-weight: 600; max-width: 220px; white-space: normal; line-height: 1.3;">${item?.branch_shg_name || item?.pacs_name || "N/A"}</td>` : ""}
 				<td>
 					<span style="font-family: monospace; font-weight: bold; color: #0f766e;">${item?.group_code || "N/A"}</span>
 					${item?.group_name && item?.group_name !== "N/A" ? ` - <span style="font-weight: 600;">${item.group_name}</span>` : ""}
@@ -1335,7 +1338,7 @@ function LoanTransactionReport() {
 				<td style="text-align: center;">${idx + 1}</td>
 				<td style="text-align: center; font-family: monospace; font-weight: bold;">${item?.trans_no || "N/A"}</td>
 				<td style="text-align: center; font-family: monospace;">${item?.trans_date ? moment(item.trans_date).format("DD/MM/YYYY") : "N/A"}</td>
-				${showRecoverySocietyCol ? `<td>${item?.branch_shg_name_with_id || (item?.branch_shg_name ? `${item.branch_shg_name} (${item.branch_shg_id})` : "N/A")}</td>` : ""}
+				${showRecoverySocietyCol ? `<td>${item?.branch_shg_name || item?.pacs_name || "N/A"}</td>` : ""}
 				<td style="text-align: center; font-family: monospace; font-weight: bold;">${item?.ccb_loan_id || "N/A"}</td>
 				<td style="text-align: center; font-weight: bold; color: ${item?.trans_type === "D" ? "#047857" : "#b91c1c"};">${item?.trans_type_text || item?.trans_type || "Recovery"}</td>
 				<td style="font-family: monospace;">${item?.group_code || "N/A"}</td>
@@ -1492,7 +1495,8 @@ function LoanTransactionReport() {
 											Logged-in Branch:
 										</span>
 										<span className="font-semibold text-slate-800 dark:text-slate-100">
-											{userBranchName || "Current Branch"} (Code: {userBranchCode})
+											{/* {userBranchName || "Current Branch"} (Code: {userBranchCode}) */}
+											{userBranchName || "Current Branch"}
 										</span>
 									</div>
 								</div>
@@ -1512,7 +1516,8 @@ function LoanTransactionReport() {
 											Society (PACS):
 										</span>
 										<span className="font-semibold text-slate-800 dark:text-slate-100">
-											{userPacsName || "Current Society"} (Code: {userPacsCode})
+											{/* {userPacsName || "Current Society"} (Code: {userPacsCode}) */}
+											{userPacsName || "Current Society"}
 										</span>
 									</div>
 									<div className="text-slate-600 dark:text-slate-300">
@@ -1520,7 +1525,8 @@ function LoanTransactionReport() {
 											Under Branch:
 										</span>
 										<span className="font-semibold text-slate-800 dark:text-slate-100">
-											{parentBranch.name ? `${parentBranch.name} (Code: ${parentBranch.code})` : "Loading branch..."}
+											{/* {parentBranch.name ? `${parentBranch.name} (Code: ${parentBranch.code})` : "Loading branch..."} */}
+											{parentBranch.name || "Loading branch..."}
 										</span>
 									</div>
 								</div>
@@ -1843,9 +1849,10 @@ function LoanTransactionReport() {
 																<td className="px-4 py-3 min-w-[200px] max-w-[240px] whitespace-normal">
 																	<div
 																		className="font-semibold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2"
-																		title={`${item?.branch_shg_name || item?.pacs_name || "N/A"}${item?.branch_shg_id ? ` (${item.branch_shg_id})` : ""}`}
+																		title={`${item?.branch_shg_name || item?.pacs_name || "N/A"}`}
 																	>
-																		{item?.branch_shg_name || item?.pacs_name || "N/A"}{item?.branch_shg_id ? ` (${item.branch_shg_id})` : ""}
+																		{item?.branch_shg_name || item?.pacs_name || "N/A"}
+																		{/* {item?.branch_shg_id ? ` (${item.branch_shg_id})` : ""} */}
 																	</div>
 																</td>
 															)}
@@ -1921,7 +1928,8 @@ function LoanTransactionReport() {
 														<>
 															{showRecoverySocietyCol && (
 																<td className="px-4 py-3 min-w-[180px] text-slate-800 dark:text-slate-100 font-medium">
-																	{item?.branch_shg_name_with_id || (item?.branch_shg_name ? `${item.branch_shg_name} (${item.branch_shg_id})` : "N/A")}
+																	{/* {item?.branch_shg_name_with_id || (item?.branch_shg_name ? `${item.branch_shg_name} (${item.branch_shg_id})` : "N/A")} */}
+																	{item?.branch_shg_name || item?.pacs_name || "N/A"}
 																</td>
 															)}
 															<td className="px-4 py-3 text-center font-mono font-bold text-teal-700 dark:text-teal-400">

@@ -171,7 +171,8 @@ function ShgSavingsBalanceReport() {
 						const pName = item?.branch_name || item?.pacs_name || item?.name || ""
 						return {
 							code: pCode,
-							name: pCode ? `${pName} (${pCode})` : pName,
+							// name: pCode ? `${pName} (${pCode})` : pName,
+							name: pName,
 						}
 					})
 				)
@@ -242,7 +243,8 @@ function ShgSavingsBalanceReport() {
 			const bName = item.name || item.branch_name
 			return {
 				code: String(bCode),
-				name: bCode ? `${bCode} - ${bName}` : bName,
+				// name: bCode ? `${bCode} - ${bName}` : bName,
+				name: bName,
 			}
 		})
 
@@ -989,7 +991,8 @@ function ShgSavingsBalanceReport() {
 												Logged-in Branch:
 											</span>
 											<span className="font-semibold text-slate-800 dark:text-slate-100">
-												{userBranchName || "Current Branch"} (Code: {userBranchCode})
+												{/* {userBranchName || "Current Branch"} (Code: {userBranchCode}) */}
+												{userBranchName || "Current Branch"}
 											</span>
 										</div>
 									</div>
@@ -1043,7 +1046,8 @@ function ShgSavingsBalanceReport() {
 												Society (PACS):
 											</span>
 											<span className="font-semibold text-slate-800 dark:text-slate-100">
-												{userPacsName || "Current Society"} (Code: {userPacsCode})
+												{/* {userPacsName || "Current Society"} (Code: {userPacsCode}) */}
+												{userPacsName || "Current Society"}
 											</span>
 										</div>
 										<div className="text-slate-600 dark:text-slate-300">
@@ -1051,7 +1055,8 @@ function ShgSavingsBalanceReport() {
 												Under Branch:
 											</span>
 											<span className="font-semibold text-slate-800 dark:text-slate-100">
-												{parentBranch.name ? `${parentBranch.name} (Code: ${parentBranch.code})` : (userBranchName || "Loading...")}
+												{/* {parentBranch.name ? `${parentBranch.name} (Code: ${parentBranch.code})` : (userBranchName || "Loading...")} */}
+												{parentBranch.name || userBranchName || "Loading..."}
 											</span>
 										</div>
 									</div>

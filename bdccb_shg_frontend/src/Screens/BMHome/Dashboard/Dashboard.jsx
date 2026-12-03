@@ -651,7 +651,8 @@ const getBranchList = async () => {
 		console.log(res?.data?.data, 'fffffffffffffffffffffff');
 		setBranches(res.data.data.map((item) => ({
 		code: item.branch_id +'@'+ item.branch_type,
-		name: `${item.branch_name} (${item.branch_id})`,
+		// name: `${item.branch_name} (${item.branch_id})`,
+		name: item.branch_name,
 		branch_type: item.branch_type,
 		}))
 		)

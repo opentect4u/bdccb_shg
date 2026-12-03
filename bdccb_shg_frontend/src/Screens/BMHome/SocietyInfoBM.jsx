@@ -523,7 +523,8 @@ function SocietyInfoBM() {
 									(option?.label ?? "").toLowerCase().includes(input.toLowerCase())
 								}
 								options={sortedBranches.map((b) => ({
-									label: `${b.branch_id} - ${b.branch_name}`,
+									// label: `${b.branch_id} - ${b.branch_name}`,
+									label: b.branch_name,
 									value: String(b.branch_id),
 								}))}
 							/>
@@ -551,7 +552,8 @@ function SocietyInfoBM() {
 									(option?.label ?? "").toLowerCase().includes(input.toLowerCase())
 								}
 								options={sortedSocieties.map((s) => ({
-									label: `${s.pacs_id} - ${s.pacs_name}`,
+									// label: `${s.pacs_id} - ${s.pacs_name}`,
+									label: s.pacs_name,
 									value: String(s.pacs_id),
 								}))}
 							/>
@@ -593,9 +595,9 @@ function SocietyInfoBM() {
 						<div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
 							<div className="space-y-2">
 								<div className="flex flex-wrap items-center gap-2 mb-1.5">
-									<span className="px-3 py-1 bg-white/10 text-white font-mono text-xs font-black rounded-lg border border-white/20">
+									{/* <span className="px-3 py-1 bg-white/10 text-white font-mono text-xs font-black rounded-lg border border-white/20">
 										CODE: {profile.id || "N/A"}
-									</span>
+									</span> */}
 									<span className="px-3 py-1 bg-teal-500/20 text-teal-300 text-xs font-black rounded-lg border border-teal-500/30">
 										{viewMode === "society" ? "COOPERATIVE SOCIETY (PACS)" : "BANK BRANCH"}
 									</span>
@@ -623,7 +625,7 @@ function SocietyInfoBM() {
 									{profile.parent_branch && (
 										<span className="flex items-center gap-2 font-medium">
 											<BankOutlined className="text-teal-400 text-sm" />
-											<span><b className="text-white">Attached Branch:</b> {profile.parent_branch} {profile.parent_branch_code ? `(${profile.parent_branch_code})` : ""}</span>
+											<span><b className="text-white">Attached Branch:</b> {profile.parent_branch} {/* {profile.parent_branch_code ? `(${profile.parent_branch_code})` : ""} */}</span>
 										</span>
 									)}
 									{profile.contact_person && profile.contact_person !== "N/A" && (

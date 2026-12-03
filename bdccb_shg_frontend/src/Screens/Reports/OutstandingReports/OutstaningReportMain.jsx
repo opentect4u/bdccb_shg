@@ -201,7 +201,8 @@ function OutstaningReportMain() {
 			const bName = item.name || item.branch_name
 			return {
 				code: String(bCode),
-				name: bCode ? `${bCode} - ${bName}` : bName,
+				// name: bCode ? `${bCode} - ${bName}` : bName,
+				name: bName,
 			}
 		})
 
@@ -706,7 +707,8 @@ function OutstaningReportMain() {
 										Logged-in Branch:
 									</span>
 									<span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-										{userBrnName || "Branch"} (Code: {userBrnCode})
+										{/* {userBrnName || "Branch"} (Code: {userBrnCode}) */}
+										{userBrnName || "Branch"}
 									</span>
 								</div>
 								<span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 border border-teal-300 dark:border-teal-700">
@@ -789,8 +791,8 @@ function OutstaningReportMain() {
 								<button
 									disabled={!canSubmit}
 									className={`h-[38px] inline-flex items-center justify-center px-4 w-full text-xs font-bold text-white rounded-xl transition-all duration-200 shadow-md gap-1.5 ${canSubmit
-											? "bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 border border-teal-600 cursor-pointer active:scale-95 shadow-teal-500/20"
-											: "bg-slate-300 dark:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-400 cursor-not-allowed opacity-60 active:scale-100"
+										? "bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 border border-teal-600 cursor-pointer active:scale-95 shadow-teal-500/20"
+										: "bg-slate-300 dark:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-400 cursor-not-allowed opacity-60 active:scale-100"
 										}`}
 									onClick={handleSearchReport}
 								>
@@ -964,11 +966,10 @@ function OutstaningReportMain() {
 												<button
 													key={pageNum}
 													onClick={() => setCurrentPage(pageNum)}
-													className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
-														currentPage === pageNum
+													className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${currentPage === pageNum
 															? "bg-teal-600 border-teal-600 text-white shadow-sm"
 															: "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-													}`}
+														}`}
 												>
 													{pageNum}
 												</button>

@@ -223,9 +223,13 @@ const SignInPage = () => {
 					if (loginUserType === 'H' && formik.values.brnch && formik.values.brnch !== '112') {
 						localStorage.setItem("login_as_branch_society", branch_Society)
 						if (userDtls && userDtls.length > 0) {
+							const matchedBrn = branches.find((b) => String(b.code) === String(formik.values.brnch));
 							userDtls[0].user_type = branch_Society; // 'B' or 'P'
 							userDtls[0].brn_code = formik.values.brnch;
 							userDtls[0].branch_type = branch_Society;
+							if (matchedBrn?.ccb_branch_code !== undefined) {
+								userDtls[0].ccb_branch_code = matchedBrn.ccb_branch_code;
+							}
 						}
 					} else {
 						localStorage.removeItem("login_as_branch_society")
@@ -292,7 +296,8 @@ const SignInPage = () => {
 						setBranches(
 							brnRes.data.msg.map((item) => ({
 								code: item.code,
-								name: `${item.name} (${item.code})`,
+								// name: `${item.name} (${item.code})`,
+								name: item.name,
 							}))
 						)
 					else {
@@ -310,7 +315,8 @@ const SignInPage = () => {
 								setBranches(
 								res.data.msg.map((item) => ({
 									code: item.branch_code,
-									name: `${item.branch_name} (${item.branch_code})`,
+									// name: `${item.branch_name} (${item.branch_code})`,
+									name: item.branch_name,
 								}))
 							)
 						}
@@ -387,7 +393,9 @@ const SignInPage = () => {
 		console.log(res?.data?.data, 'fffffffffffffffffffffff', formik.values.user_id);
 		setBranches(res.data.data.map((item) => ({
 		code: item.branch_id,
-		name: `${item.branch_name} (${item.branch_id})`,
+		// name: `${item.branch_name} (${item.branch_id})`,
+		name: item.branch_name,
+		ccb_branch_code: item.ccb_branch_code,
 		}))
 		)
 		

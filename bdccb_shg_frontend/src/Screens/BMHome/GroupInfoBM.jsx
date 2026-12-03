@@ -450,7 +450,8 @@ function GroupInfoBM() {
 																<BankOutlined className="text-teal-600" />
 																<span>Branch:</span>
 																<strong className="text-slate-800 font-semibold">
-																	{g.branch_code ? `${g.branch_code} - ` : ""}{g.branch_name}
+																	{/* {g.branch_code ? `${g.branch_code} - ` : ""} */}
+																	{g.branch_name}
 																</strong>
 															</div>
 
@@ -461,7 +462,8 @@ function GroupInfoBM() {
 																<strong className="text-slate-800 font-semibold">
 																	{g.direct_indirect_flag === "D" || !g.pacs_id || g.pacs_name === "Direct" || String(g.pacs_name).toLowerCase().includes("demo society")
 																		? "Direct SHG"
-																		: `${g.pacs_id ? `${g.pacs_id} - ` : ""}${g.pacs_name}`}
+																		// : `${g.pacs_id ? `${g.pacs_id} - ` : ""}${g.pacs_name}`
+																		: g.pacs_name}
 																</strong>
 															</div>
 
@@ -508,7 +510,7 @@ function GroupInfoBM() {
 					{searchMode === "branch" && (
 						<div>
 							<label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-								Select Branch (Showing Branch Code Wise)
+								Select Branch {/* (Showing Branch Code Wise) */}
 							</label>
 							<div className="flex flex-col sm:flex-row items-stretch gap-3">
 								<div className="flex-1">
@@ -525,7 +527,8 @@ function GroupInfoBM() {
 										}
 										options={sortedBranches.map((b) => ({
 											value: String(b.branch_id),
-											label: `${b.branch_id} - ${b.branch_name}`,
+											// label: `${b.branch_id} - ${b.branch_name}`,
+											label: b.branch_name,
 										}))}
 										className="w-full h-12 text-sm"
 										size="large"
@@ -578,8 +581,12 @@ function GroupInfoBM() {
 										}
 										options={sortedSocieties.map((s) => ({
 											value: String(s.pacs_id),
-											label: `${s.pacs_id} - ${s.pacs_name}${s.branch_code
-												? ` (Branch: ${s.branch_code} - ${branchMap[s.branch_code] || ""})`
+											// label: `${s.pacs_id} - ${s.pacs_name}${s.branch_code
+											// 	? ` (Branch: ${s.branch_code} - ${branchMap[s.branch_code] || ""})`
+											// 	: ""
+											// 	}`,
+											label: `${s.pacs_name}${s.branch_code && branchMap[s.branch_code]
+												? ` (Branch: ${branchMap[s.branch_code]})`
 												: ""
 												}`,
 										}))}
@@ -678,7 +685,8 @@ function GroupInfoBM() {
 								<div>
 									<h3 className="text-base font-extrabold text-slate-800">
 										{searchMode === "branch"
-											? `Branch Groups (Branch: ${selectedBranch} - ${branchMap[selectedBranch] || ""})`
+											// ? `Branch Groups (Branch: ${selectedBranch} - ${branchMap[selectedBranch] || ""})`
+											? `Branch Groups (Branch: ${branchMap[selectedBranch] || ""})`
 											: "Society / PACS Group Directory"}
 									</h3>
 									<p className="text-xs text-slate-500">
@@ -698,7 +706,7 @@ function GroupInfoBM() {
 									<thead className="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase tracking-wider text-[11px]">
 										<tr>
 											<th className="py-3 px-4">#</th>
-											<th className="py-3 px-4">Branch (Code Wise)</th>
+											<th className="py-3 px-4">Branch {/* (Code Wise) */}</th>
 											<th className="py-3 px-4">Group Name & Code</th>
 											{/* <th className="py-3 px-4">Society / PACS</th> */}
 											<th className="py-3 px-4">Channel</th>
@@ -715,9 +723,9 @@ function GroupInfoBM() {
 
 												<td className="py-3 px-4">
 													<div className="font-bold text-slate-900 flex items-center gap-1.5">
-														<span className="font-mono text-xs px-2 py-0.5 bg-teal-50 text-teal-800 border border-teal-200 rounded-md font-extrabold">
+														{/* <span className="font-mono text-xs px-2 py-0.5 bg-teal-50 text-teal-800 border border-teal-200 rounded-md font-extrabold">
 															{g.branch_code}
-														</span>
+														</span> */}
 														<span>{g.branch_name}</span>
 													</div>
 												</td>

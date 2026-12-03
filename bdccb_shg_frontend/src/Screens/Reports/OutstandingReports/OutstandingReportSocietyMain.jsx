@@ -137,7 +137,8 @@ function OutstandingReportSocietyMain() {
 			const bName = item.name || item.branch_name
 			return {
 				code: String(bCode),
-				name: bCode ? `${bCode} - ${bName}` : bName,
+				// name: bCode ? `${bCode} - ${bName}` : bName,
+				name: bName,
 			}
 		})
 
@@ -300,8 +301,8 @@ function OutstandingReportSocietyMain() {
 		reportData.forEach((item, index) => {
 			const disbAmtVal = Number(item?.disb_amt || 0)
 			const outstandingVal = Number(item?.group_outstanding || item?.society_outstanding || 0)
-			const socCodeTag = (item?.society_code || item?.branch_shg_id) ? ` (${item?.society_code || item?.branch_shg_id})` : ""
-			const socDisplayName = `${item?.branch_shg_id_name || item?.society_name || "N/A"}${socCodeTag}`
+			// const socCodeTag = (item?.society_code || item?.branch_shg_id) ? ` (${item?.society_code || item?.branch_shg_id})` : ""
+			const socDisplayName = `${item?.branch_shg_id_name || item?.society_name || "N/A"}`
 
 			const rowData = [
 				index + 1,
@@ -402,7 +403,7 @@ function OutstandingReportSocietyMain() {
 				<tr>
 					<td style="text-align: center;">${index + 1}</td>
 					<td style="font-family: monospace;">${item?.loan_id || ""}</td>
-					<td style="font-weight: 600;">${item?.branch_shg_id_name || item?.society_name || "N/A"}${(item?.society_code || item?.branch_shg_id) ? ` (${item?.society_code || item?.branch_shg_id})` : ''}</td>
+					<td style="font-weight: 600;">${item?.branch_shg_id_name || item?.society_name || "N/A"}</td>
 					<td style="font-family: monospace;">${item?.group_code || ""}</td>
 					<td style="font-weight: 600;">${item?.group_name || "N/A"}</td>
 					<td>${item?.branch_name || "N/A"}</td>
@@ -516,7 +517,8 @@ function OutstandingReportSocietyMain() {
 						{isBranchUser && (
 							<div className="mb-4 p-3 bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 rounded-xl flex items-center justify-between text-xs text-teal-800 dark:text-teal-300 font-medium">
 								<span>
-									<strong>Logged-in Branch:</strong> {userBrnName || "Current Branch"} (Code: {userBrnCode})
+									{/* <strong>Logged-in Branch:</strong> {userBrnName || "Current Branch"} (Code: {userBrnCode}) */}
+									<strong>Logged-in Branch:</strong> {userBrnName || "Current Branch"}
 								</span>
 								<span className="text-[11px] bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded-full font-semibold">
 									Branch Scope
@@ -599,8 +601,8 @@ function OutstandingReportSocietyMain() {
 								<button
 									disabled={!canSubmit}
 									className={`h-[38px] inline-flex items-center justify-center px-4 w-full text-xs font-bold text-white rounded-xl transition-all duration-200 shadow-md gap-1.5 ${canSubmit
-											? "bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 border border-teal-600 cursor-pointer active:scale-95 shadow-teal-500/20"
-											: "bg-slate-300 dark:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-400 cursor-not-allowed opacity-60 active:scale-100"
+										? "bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 border border-teal-600 cursor-pointer active:scale-95 shadow-teal-500/20"
+										: "bg-slate-300 dark:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-400 cursor-not-allowed opacity-60 active:scale-100"
 										}`}
 									onClick={handleSearchReport}
 								>
@@ -653,7 +655,7 @@ function OutstandingReportSocietyMain() {
 												<td className="px-4 py-3 font-mono text-teal-600 font-medium">{item?.loan_id}</td>
 												<td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
 													{item?.branch_shg_id_name || item?.society_name || "N/A"}
-													{(item?.society_code || item?.branch_shg_id) ? ` (${item?.society_code || item?.branch_shg_id})` : ""}
+													{/* {(item?.society_code || item?.branch_shg_id) ? ` (${item?.society_code || item?.branch_shg_id})` : ""} */}
 												</td>
 												<td className="px-4 py-3 font-mono text-slate-700 dark:text-slate-300">{item?.group_code || "N/A"}</td>
 												<td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">{item?.group_name || "N/A"}</td>
@@ -738,11 +740,10 @@ function OutstandingReportSocietyMain() {
 												<button
 													key={pageNum}
 													onClick={() => setCurrentPage(pageNum)}
-													className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
-														currentPage === pageNum
-															? "bg-teal-600 border-teal-600 text-white shadow-sm"
-															: "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-													}`}
+													className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${currentPage === pageNum
+														? "bg-teal-600 border-teal-600 text-white shadow-sm"
+														: "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+														}`}
 												>
 													{pageNum}
 												</button>

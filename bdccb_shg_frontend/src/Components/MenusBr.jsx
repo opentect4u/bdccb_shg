@@ -161,7 +161,113 @@ function MenusBr({ theme, data, data_ApprovPending }) {
 			let converted = [];
 			if (res?.data?.suc === 1 && Array.isArray(res?.data?.msg) && res.data.msg.length > 0) {
 				console.log("Menu API Response:", res.data.msg);
-				converted = convertMenu(res.data.msg);
+				const menuList = [...res.data.msg];
+
+				if ((uType === 2 || uType === 3) && !menuList.some((m) => m.key === "sub7" || String(m.label || "").toLowerCase() === "user management")) {
+					const userManagementMenu = {
+						key: "sub7",
+						icon: "ImportOutlined",
+						link: null,
+						label: "User Management",
+						children: [
+							{
+								key: "sub7-1",
+								icon: "SettingOutlined",
+								link: "/homebm/manageuser/",
+								label: "Manage User",
+							},
+						],
+					};
+					const depositIdx = menuList.findIndex((m) => m.key === "sub6" || String(m.label || "").toLowerCase() === "deposit");
+					if (depositIdx !== -1) {
+						menuList.splice(depositIdx + 1, 0, userManagementMenu);
+					} else {
+						const masterIdx = menuList.findIndex((m) => m.key === "sub2" || String(m.label || "").toLowerCase() === "master");
+						if (masterIdx !== -1) {
+							menuList.splice(masterIdx, 0, userManagementMenu);
+						} else {
+							menuList.push(userManagementMenu);
+						}
+					}
+				}
+
+				if ((uType === 2 || uType === 3 || uType === 4) && !menuList.some((m) => m.key === "sub8" || String(m.label || "").toLowerCase() === "reports")) {
+					const reportsMenu = {
+						key: "sub8",
+						icon: "BarChartOutlined",
+						link: null,
+						label: "Reports",
+						children: [
+							{
+								key: "sub8-1",
+								icon: "BarChartOutlined",
+								link: "/homebm/loanstatements",
+								label: "Loan Statement Report",
+							},
+							{
+								key: "sub8-2",
+								icon: "BarChartOutlined",
+								link: null,
+								label: "Loan Outstanding Report",
+								children: [
+									{
+										key: "sub8-2-1",
+										icon: "BarChartOutlined",
+										link: "/homebm/outstasndingreport",
+										label: "Direct",
+									},
+									{
+										key: "sub8-2-2",
+										icon: "BarChartOutlined",
+										link: "/homebm/outstasndingreport_indirect",
+										label: "Indirect",
+									},
+									{
+										key: "sub8-2-3",
+										icon: "BarChartOutlined",
+										link: "/homebm/outstasndingreport_society",
+										label: "Society",
+									},
+								],
+							},
+							{
+								key: "sub8-3",
+								icon: "BarChartOutlined",
+								link: "/homebm/membermasterreport",
+								label: "Member Master Report",
+							},
+							{
+								key: "sub8-4",
+								icon: "BarChartOutlined",
+								link: "/homebm/shg_savings_balance_report",
+								label: "SHG Savings Balance Report",
+							},
+							{
+								key: "sub8-5",
+								icon: "BarChartOutlined",
+								link: "/homebm/loan_transaction_report",
+								label: "Loan Transaction Report",
+							},
+						],
+					};
+					const masterIdx = menuList.findIndex((m) => m.key === "sub2" || String(m.label || "").toLowerCase() === "master");
+					const umIdx = menuList.findIndex((m) => m.key === "sub7" || String(m.label || "").toLowerCase() === "user management");
+					const depositIdx = menuList.findIndex((m) => m.key === "sub6" || String(m.label || "").toLowerCase() === "deposit");
+					const grpIdx = menuList.findIndex((m) => m.key === "sub9" || String(m.label || "").toLowerCase() === "group info");
+					if (masterIdx !== -1) {
+						menuList.splice(masterIdx + 1, 0, reportsMenu);
+					} else if (umIdx !== -1) {
+						menuList.splice(umIdx + 1, 0, reportsMenu);
+					} else if (depositIdx !== -1) {
+						menuList.splice(depositIdx + 1, 0, reportsMenu);
+					} else if (grpIdx !== -1) {
+						menuList.splice(grpIdx, 0, reportsMenu);
+					} else {
+						menuList.push(reportsMenu);
+					}
+				}
+
+				converted = convertMenu(menuList);
 			} else {
 				converted = isHO ? items_bdccb_Supper_User : items_all_user1;
 			}

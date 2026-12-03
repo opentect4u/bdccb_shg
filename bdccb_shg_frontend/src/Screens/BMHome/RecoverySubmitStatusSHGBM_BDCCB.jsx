@@ -62,7 +62,7 @@ function RecoverySubmitStatusSHGBM_BDCCB() {
 	const [branches, setBranches] = useState([])
 	const [branch_Select, setBranch_Select] = useState("");
 
-const s2ab = (s) => {
+	const s2ab = (s) => {
 		const buf = new ArrayBuffer(s.length)
 		const view = new Uint8Array(buf)
 		for (let i = 0; i < s.length; i++) {
@@ -70,7 +70,7 @@ const s2ab = (s) => {
 		}
 		return buf
 	}
-const handleExportMembers = (loans) => {
+	const handleExportMembers = (loans) => {
 		const flattenedData = [];
 		loans.forEach((loan) => {
 			flattenedData.push({
@@ -81,11 +81,11 @@ const handleExportMembers = (loans) => {
 				"Transaction Date": loan.trans_dt,
 
 				"Transaction ID": loan.transaction_id,
-				
+
 				"Credit Amount": loan.credit_amount,
 				"Approval Status": loan.approval_status === "A" ? "Approved" : loan.approval_status,
 
-			
+
 			});
 		});
 
@@ -106,26 +106,27 @@ const handleExportMembers = (loans) => {
 		setLoading(true)
 
 		await axios.get(`${url_bdccb}/dashboard/fetch_brn_soc_name`, {
-		params: {select_type: userDetails[0]?.user_type === 'H' ? 'H' : userDetails[0]?.branch_type}
+			params: { select_type: userDetails[0]?.user_type === 'H' ? 'H' : userDetails[0]?.branch_type }
 		})
-		.then((res) => {
-			if (res?.data?.success) {
-				setBranches(res.data.data.map((item) => ({
-					code: item.branch_id,
-					name: `${item.branch_name} (${item.branch_id})`,
-				})))
-			} else {
-				navigate(routePaths.LANDING)
-				localStorage.clear()
-			}
-		})
-		.catch((err) => {
-		})
+			.then((res) => {
+				if (res?.data?.success) {
+					setBranches(res.data.data.map((item) => ({
+						code: item.branch_id,
+						// name: `${item.branch_name} (${item.branch_id})`,
+						name: item.branch_name,
+					})))
+				} else {
+					navigate(routePaths.LANDING)
+					localStorage.clear()
+				}
+			})
+			.catch((err) => {
+			})
 		setLoading(false)
 	}
 
 	useEffect(() => {
-		if(userDetails[0]?.brn_code === '112'){
+		if (userDetails[0]?.brn_code === '112') {
 			getBranchList()
 		}
 	}, [])
@@ -133,44 +134,44 @@ const handleExportMembers = (loans) => {
 	const fetchSearchedGroups = async () => {
 		setLoading(true)
 		const creds = {
-			branch_id: userDetails[0]?.brn_code === '112' ? branch_Select : userDetails[0]?.brn_code ,
+			branch_id: userDetails[0]?.brn_code === '112' ? branch_Select : userDetails[0]?.brn_code,
 			tenant_id: userDetails[0]?.tenant_id,
 			// from_dt: fromDate,
 			from_dt: recoveryStatus == 'A' ? fromDate : '',
 			// to_dt: toDate,
-			to_dt:  recoveryStatus == 'A' ? toDate : '',
-			approval_status : recoveryStatus
+			to_dt: recoveryStatus == 'A' ? toDate : '',
+			approval_status: recoveryStatus
 			// approval_status: loanType
 		}
 
-// 		{
-//   "tenant_id" : "",
-//   "branch_id" : "",
-//   "from_dt" :"",
-//   "to_dt" : "",
-//   "approval_status" : ""
-// }
+		// 		{
+		//   "tenant_id" : "",
+		//   "branch_id" : "",
+		//   "from_dt" :"",
+		//   "to_dt" : "",
+		//   "approval_status" : ""
+		// }
 
 		const tokenValue = await getLocalStoreTokenDts(navigate);
 
 		await axios
 			.post(`${url_bdccb}/recov/fetch_society_dtls`, creds, {
-			headers: {
-			Authorization: `${tokenValue?.token}`, // example header
-			"Content-Type": "application/json", // optional
-			},
+				headers: {
+					Authorization: `${tokenValue?.token}`, // example header
+					"Content-Type": "application/json", // optional
+				},
 			})
 			.then((res) => {
 				// console.log(res?.data, 'dataaaaaaaaaaaaaaa');
-				
 
-				if(res?.data?.success){
-				setGroups(res?.data?.data)
-				setCopyLoanApplications(res?.data?.data)
+
+				if (res?.data?.success) {
+					setGroups(res?.data?.data)
+					setCopyLoanApplications(res?.data?.data)
 
 				} else {
-				navigate(routePaths.LANDING)
-				localStorage.clear()
+					navigate(routePaths.LANDING)
+					localStorage.clear()
 				}
 
 			})
@@ -186,13 +187,13 @@ const handleExportMembers = (loans) => {
 	// }, [])
 
 
-	useEffect(()=>{
-		if(recoveryStatus != 'A'){
-	fetchSearchedGroups()
+	useEffect(() => {
+		if (recoveryStatus != 'A') {
+			fetchSearchedGroups()
 		}
 	}, [recoveryStatus])
 
-		const setSearch = (word) => {
+	const setSearch = (word) => {
 		console.log(word, "wordwordwordword", copyLoanApplications)
 		setGroups(
 			copyLoanApplications?.filter(
@@ -220,90 +221,90 @@ const handleExportMembers = (loans) => {
 			>
 				<main className="px-4 h-auto my-10 mx-32">
 					<div className="flex flex-row gap-3 mt-20">
-						
-					<Radiobtn
-					data={userDetails[0]?.brn_code === '112' ? option_recovery_HeadOffice : option_recovery}
-					val={recoveryStatus}
-					onChangeVal={(value) => {
-					onChange(value)
-					}}
-					/>
 
-					{recoveryStatus == 'A' &&(
-					<>
-						{/* <form onSubmit={formik.handleSubmit}> */}
-					<div className="mt-1">
-					<TDInputTemplateBr
-					type="date"
-					label="From Date"
-					name="from_dt"
-					formControlName={fromDate}
-					handleChange={(e) => setFromDate(e.target.value)}
-					mode={1}
-					/>
+						<Radiobtn
+							data={userDetails[0]?.brn_code === '112' ? option_recovery_HeadOffice : option_recovery}
+							val={recoveryStatus}
+							onChangeVal={(value) => {
+								onChange(value)
+							}}
+						/>
+
+						{recoveryStatus == 'A' && (
+							<>
+								{/* <form onSubmit={formik.handleSubmit}> */}
+								<div className="mt-1">
+									<TDInputTemplateBr
+										type="date"
+										label="From Date"
+										name="from_dt"
+										formControlName={fromDate}
+										handleChange={(e) => setFromDate(e.target.value)}
+										mode={1}
+									/>
+								</div>
+
+								<div className="mt-1">
+									<TDInputTemplateBr
+										type="date"
+										label="To Date"
+										name="to_dt"
+										formControlName={toDate}
+										handleChange={(e) => setToDate(e.target.value)}
+										mode={1}
+									/>
+								</div>
+
+								{userDetails[0]?.brn_code === '112' && (
+									<div className="mt-2 min-w-[250px]">
+										<label htmlFor="brnch" className="block text-sm font-medium text-slate-700 mb-1">
+											<strong>Choose Society</strong>
+										</label>
+
+										<Select
+											showSearch
+											placeholder="Select a society"
+											value={branch_Select || undefined}
+											style={{ width: "100%" }}
+											optionFilterProp="children"
+											onChange={(value) => {
+												setBranch_Select(value);
+											}}
+											filterOption={(input, option) =>
+												option?.children?.toLowerCase().includes(input.toLowerCase())
+											}
+										>
+											<Select.Option value="" disabled>
+												Select Branches / Society
+											</Select.Option>
+
+											{branches.map((opt) => (
+												<Select.Option key={opt.code} value={opt.code}>
+													{opt.name}
+												</Select.Option>
+											))}
+										</Select>
+
+									</div>
+								)}
+
+								<div className="mt-1">
+									<button
+										type="button"
+										onClick={fetchSearchedGroups}
+										className="bg-slate-700 text-white hover:bg-slate-800 p-5 mt-7 text-sm border-none rounded-lg w-30 h-10 flex justify-center items-center gap-2"
+									>
+										<SearchOutlined />
+										Search
+									</button>
+								</div>
+
+								{/* </form> */}
+							</>
+						)}
+
 					</div>
 
-					<div className="mt-1">
-					<TDInputTemplateBr
-					type="date"
-					label="To Date"
-					name="to_dt"
-					formControlName={toDate}
-					handleChange={(e) => setToDate(e.target.value)}
-					mode={1}
-					/>
-					</div>
-
-					{userDetails[0]?.brn_code === '112' &&(
-						<div className="mt-2 min-w-[250px]">
-						<label htmlFor="brnch" className="block text-sm font-medium text-slate-700 mb-1">
-						<strong>Choose Society</strong>
-						</label>
-
-						<Select
-						showSearch
-						placeholder="Select a society"
-						value={branch_Select || undefined}
-						style={{ width: "100%" }}
-						optionFilterProp="children"
-						onChange={(value) => {
-						setBranch_Select(value);
-						}}
-						filterOption={(input, option) =>
-						option?.children?.toLowerCase().includes(input.toLowerCase())
-						}
-						>
-						<Select.Option value="" disabled>
-						Select Branches / Society
-						</Select.Option>
-
-						{branches.map((opt) => (
-						<Select.Option key={opt.code} value={opt.code}>
-						{opt.name}
-						</Select.Option>
-						))}
-						</Select>
-
-						</div>
-					)}
-
-					<div className="mt-1">
-					<button
-						type="button"
-						onClick={fetchSearchedGroups}
-						className="bg-slate-700 text-white hover:bg-slate-800 p-5 mt-7 text-sm border-none rounded-lg w-30 h-10 flex justify-center items-center gap-2"
-					>
-						<SearchOutlined />
-						Search
-					</button>
-					</div>
-
-					{/* </form> */}
-					</>
-					)}
-
-					</div>
-					
 
 					{/* <div className="mt-5">
 						<label
@@ -358,79 +359,79 @@ const handleExportMembers = (loans) => {
 
 
 					<motion.section
-									initial={{ opacity: 0 }}
-									animate={{ opacity: 1 }}
-									transition={{ delay: 0.5, type: "spring", stiffness: 30 }}
-								>
-									<div
-										className={`flex flex-col bg-slate-800
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ delay: 0.5, type: "spring", stiffness: 30 }}
+					>
+						<div
+							className={`flex flex-col bg-slate-800
 										 rounded-lg my-3 dark:bg-slate-800
 										 md:flex-row items-center justify-between space-y-3 md:space-y-0 md:space-x-4 p-1.5`}
-									>
-										<div className="w-full flex flex-row-reverse justify-between items-center mx-4">
-											{/* <div className="flex items-center justify-between"> */}
-												
-												
-					
-												{/* <label htmlFor="simple-search" className="sr-only">
+						>
+							<div className="w-full flex flex-row-reverse justify-between items-center mx-4">
+								{/* <div className="flex items-center justify-between"> */}
+
+
+
+								{/* <label htmlFor="simple-search" className="sr-only">
 													Search
 												</label> */}
-												<button
-												className="inline-flex items-center text-white ml-6 disabled:bg-[#ee7c98] bg-[#DA4167] hover:bg-[#DA4167] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-												onClick={() => {
-													navigate(`/homepacs/loan-recovery`)
-												}}
-											>
-												{/* <PlusOutlined className="text-xl" /> */}
-												 Recovery
-											</button>
-												{/* {showSearch && ( */}
-													<div className="relative w-full">
-														<div className="absolute inset-y-0 left-0 flex items-center md:ml-4 pl-3 pointer-events-none">
-															<svg
-																aria-hidden="true"
-																className="w-5 h-5 text-gray-500 dark:text-gray-400"
-																fill="currentColor"
-																viewBox="0 0 20 20"
-																xmlns="http://www.w3.org/2000/svg"
-															>
-																<path
-																	fillRule="evenodd"
-																	d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-																	clipRule="evenodd"
-																/>
-															</svg>
-														</div>
-														<motion.input
-															type="text"
-															id="simple-search"
-															initial={{ opacity: 0, width: 0 }}
-															animate={{ opacity: 1, width: "95%" }}
-															transition={{ delay: 1.1, type: "just" }}
-															className={`bg-white border rounded-lg  border-slate-700 bg-slate-300"
-															 text-gray-800 block w-full h-12 pl-10 dark:bg-gray-800 md:ml-4 duration-300 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white text-lg `}
-															placeholder="Search Loans by Group Name / Code"
-															required=""
-															onChange={(text) => setSearch(text.target.value)}
-														/>
-													</div>
-												{/* )} */}
-					
-												<motion.h2
-													initial={{ opacity: 0, y: -50 }}
-													animate={{ opacity: 1, y: 0 }}
-													transition={{ delay: 1, type: "just" }}
-													className="text-xl capitalize text-nowrap font-bold text-white dark:text-white sm:block hidden mx-4"
-												>
-													{"Loan Recovery Of SHG List"}
-												</motion.h2>
-											{/* </div> */}
-										</div>
+								<button
+									className="inline-flex items-center text-white ml-6 disabled:bg-[#ee7c98] bg-[#DA4167] hover:bg-[#DA4167] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+									onClick={() => {
+										navigate(`/homepacs/loan-recovery`)
+									}}
+								>
+									{/* <PlusOutlined className="text-xl" /> */}
+									Recovery
+								</button>
+								{/* {showSearch && ( */}
+								<div className="relative w-full">
+									<div className="absolute inset-y-0 left-0 flex items-center md:ml-4 pl-3 pointer-events-none">
+										<svg
+											aria-hidden="true"
+											className="w-5 h-5 text-gray-500 dark:text-gray-400"
+											fill="currentColor"
+											viewBox="0 0 20 20"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<path
+												fillRule="evenodd"
+												d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+												clipRule="evenodd"
+											/>
+										</svg>
 									</div>
-								</motion.section>
+									<motion.input
+										type="text"
+										id="simple-search"
+										initial={{ opacity: 0, width: 0 }}
+										animate={{ opacity: 1, width: "95%" }}
+										transition={{ delay: 1.1, type: "just" }}
+										className={`bg-white border rounded-lg  border-slate-700 bg-slate-300"
+															 text-gray-800 block w-full h-12 pl-10 dark:bg-gray-800 md:ml-4 duration-300 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white text-lg `}
+										placeholder="Search Loans by Group Name / Code"
+										required=""
+										onChange={(text) => setSearch(text.target.value)}
+									/>
+								</div>
+								{/* )} */}
+
+								<motion.h2
+									initial={{ opacity: 0, y: -50 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ delay: 1, type: "just" }}
+									className="text-xl capitalize text-nowrap font-bold text-white dark:text-white sm:block hidden mx-4"
+								>
+									{"Loan Recovery Of SHG List"}
+								</motion.h2>
+								{/* </div> */}
+							</div>
+						</div>
+					</motion.section>
 
 					{/* {JSON.stringify(groups, null, 2)} */}
-					
+
 					<LoanRecoverySHGListTable_BDCCB
 						flag="BM"
 						loanAppData={groups}
@@ -441,20 +442,20 @@ const handleExportMembers = (loans) => {
 						refreshData={fetchSearchedGroups}
 					/>
 					{groups?.length > 0 && <div className="flex justify-start gap-4 bg-white p-4">
-																<Tooltip title="Export to Excel">
-																	<button
-																		onClick={() => handleExportMembers(groups)}
-																		className="mt-5 justify-center items-center rounded-full text-green-900"
-																	>
-																		<FileExcelOutlined
-																			style={{
-																				fontSize: 30,
-																			}}
-																		/>
-																	</button>
-																</Tooltip>
-										
-															</div>}
+						<Tooltip title="Export to Excel">
+							<button
+								onClick={() => handleExportMembers(groups)}
+								className="mt-5 justify-center items-center rounded-full text-green-900"
+							>
+								<FileExcelOutlined
+									style={{
+										fontSize: 30,
+									}}
+								/>
+							</button>
+						</Tooltip>
+
+					</div>}
 					{/* <DialogBox
 					visible={visible}
 					flag={flag}

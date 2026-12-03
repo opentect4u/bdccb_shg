@@ -542,7 +542,8 @@ export default function HODashboard() {
 								<option value="All branches">All branches</option>
 								{branchesList.map((b) => (
 									<option key={b.code} value={b.code}>
-										{b.code} - {b.name}
+										{/* {b.code} -  */}
+										{b.name}
 									</option>
 								))}
 							</select>

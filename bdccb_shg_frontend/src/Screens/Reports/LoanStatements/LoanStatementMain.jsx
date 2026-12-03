@@ -1469,7 +1469,8 @@ function LoanStatementMain() {
 			const bName = item.name || item.branch_name;
 			return {
 				code: bCode,
-				name: bCode ? `${bCode} - ${bName}` : bName,
+				// name: bCode ? `${bCode} - ${bName}` : bName,
+				name: bName,
 			};
 		});
 	}, [branches]);
@@ -1489,7 +1490,8 @@ function LoanStatementMain() {
 			const bName = item.name || item.branch_name;
 			return {
 				code: bCode,
-				name: bCode ? `${bCode} - ${bName}` : bName,
+				// name: bCode ? `${bCode} - ${bName}` : bName,
+				name: bName,
 			};
 		});
 	}, [societies]);
@@ -1625,9 +1627,12 @@ function LoanStatementMain() {
 										{isPacsUser ? "Logged-in Society (PACS):" : "Logged-in Branch:"}
 									</span>
 									<span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-										{isPacsUser
+										{/* {isPacsUser
 											? `${userPacsName || "PACS"} (Code: ${userPacsCode})`
-											: `${userBranchName || "Branch"} (Code: ${userBranchCode})`}
+											: `${userBranchName || "Branch"} (Code: ${userBranchCode})`} */}
+										{isPacsUser
+											? (userPacsName || "PACS")
+											: (userBranchName || "Branch")}
 									</span>
 								</div>
 								<span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 border border-teal-300 dark:border-teal-700">

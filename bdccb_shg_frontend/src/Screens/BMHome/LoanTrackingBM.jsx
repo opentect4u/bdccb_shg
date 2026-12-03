@@ -690,7 +690,7 @@ function LoanTrackingBM() {
 														<div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
 															<span className="flex items-center gap-1.5 font-medium">
 																<BankOutlined className="text-teal-600" />
-																<b>Branch:</b> {g.branch_name} ({g.branch_code})
+																<b>Branch:</b> {g.branch_name} {/* ({g.branch_code}) */}
 															</span>
 															{g.direct_indirect_flag !== "D" &&
 																g.pacs_name &&
@@ -736,7 +736,7 @@ function LoanTrackingBM() {
 					{searchMode === "branch" && (
 						<div>
 							<label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-								Select Branch (Showing Branch Code Wise)
+								Select Branch {/* (Showing Branch Code Wise) */}
 							</label>
 							<div className="flex flex-col sm:flex-row items-stretch gap-3">
 								<div className="flex-1">
@@ -751,7 +751,8 @@ function LoanTrackingBM() {
 										}
 										options={sortedBranches.map((b) => ({
 											value: String(b.branch_id),
-											label: `${b.branch_id} - ${b.branch_name}`,
+											// label: `${b.branch_id} - ${b.branch_name}`,
+											label: b.branch_name,
 										}))}
 										className="w-full h-12 text-sm"
 										size="large"
@@ -802,8 +803,12 @@ function LoanTrackingBM() {
 										}
 										options={sortedSocieties.map((s) => ({
 											value: String(s.pacs_id),
-											label: `${s.pacs_id} - ${s.pacs_name}${s.branch_code
-												? ` (Branch: ${s.branch_code} - ${branchMap[s.branch_code] || ""})`
+											// label: `${s.pacs_id} - ${s.pacs_name}${s.branch_code
+											// 	? ` (Branch: ${s.branch_code} - ${branchMap[s.branch_code] || ""})`
+											// 	: ""
+											// 	}`,
+											label: `${s.pacs_name}${s.branch_code && branchMap[s.branch_code]
+												? ` (Branch: ${branchMap[s.branch_code]})`
 												: ""
 												}`,
 										}))}
@@ -1028,7 +1033,7 @@ function LoanTrackingBM() {
 												</td>
 												<td className="py-3.5 px-4">
 													<div className="font-bold text-slate-800">
-														{g.branch_name} ({g.branch_code})
+														{g.branch_name} {/* ({g.branch_code}) */}
 													</div>
 													{g.direct_indirect_flag !== "D" &&
 														g.pacs_name &&
@@ -1247,10 +1252,10 @@ function LoanTrackingBM() {
 												type="button"
 												onClick={() => handleSwitchFundType(f.fund_type)}
 												className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${isActive
-														? isBank
-															? "bg-blue-600 text-white shadow-sm ring-2 ring-blue-300"
-															: "bg-purple-600 text-white shadow-sm ring-2 ring-purple-300"
-														: "bg-white text-slate-700 hover:bg-slate-100 border border-slate-300"
+													? isBank
+														? "bg-blue-600 text-white shadow-sm ring-2 ring-blue-300"
+														: "bg-purple-600 text-white shadow-sm ring-2 ring-purple-300"
+													: "bg-white text-slate-700 hover:bg-slate-100 border border-slate-300"
 													}`}
 											>
 												<span>{isBank ? "🏦 Bank Fund (B)" : "💼 Own Fund (O)"}</span>

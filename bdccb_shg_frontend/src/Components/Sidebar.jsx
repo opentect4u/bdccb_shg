@@ -6,7 +6,7 @@ import { Drawer, Spin } from "antd"
 import { motion } from "framer-motion"
 import MenusBr from "./MenusBr"
 import axios from "axios"
-import { url } from "../Address/BaseUrl"
+import { url, url_bdccb } from "../Address/BaseUrl"
 import {
 	BarChartOutlined,
 	UserOutlined,
@@ -57,8 +57,41 @@ function Sidebar({ mode = 0 }) {
 	const [open, setOpen] = useState(false)
 	const [permissions, setPermissions] = useState()
 	const [permissions_ApprovPending, setPermissions_ApprovPending] = useState()
+	const [ccbBranchCode, setCcbBranchCode] = useState(
+		userDetails?.ccb_branch_code || userDetails?.[0]?.ccb_branch_code || ""
+	)
 	const { socket, connectSocket } = useSocket()
 	const navigate = useNavigate()
+
+	useEffect(() => {
+		const uType = userDetails?.user_type || userDetails?.[0]?.user_type;
+		const bType = userDetails?.branch_type || userDetails?.[0]?.branch_type;
+		const isSociety = uType === "P" || uType === "S" || bType === "P" || bType === "S";
+		const bId = userDetails?.brn_code || userDetails?.[0]?.brn_code || userDetails?.branch_id || userDetails?.[0]?.branch_id;
+		const existingCcbCode = userDetails?.ccb_branch_code || userDetails?.[0]?.ccb_branch_code;
+		if (existingCcbCode) {
+			setCcbBranchCode(existingCcbCode);
+			return;
+		}
+		if (!isSociety && (uType === "H" || uType === "B" || bType === "H" || bType === "B") && bId) {
+			axios
+				.get(`${url_bdccb}/dashboard/fetch_brn_soc_name`, { params: { select_type: "B" } })
+				.then((res) => {
+					if (res?.data?.success && Array.isArray(res?.data?.data)) {
+						const match = res.data.data.find(
+							(b) =>
+								String(b.branch_id) === String(bId) ||
+								(userDetails?.branch_name &&
+									String(b.branch_name).toLowerCase() === String(userDetails.branch_name).toLowerCase())
+						);
+						if (match?.ccb_branch_code) {
+							setCcbBranchCode(match.ccb_branch_code);
+						}
+					}
+				})
+				.catch(() => {});
+		}
+	}, []);
 
 	// useState(() => {
 	// 	setTheme(localStorage.getItem("col"))
@@ -1376,6 +1409,15 @@ function Sidebar({ mode = 0 }) {
 
 						{`${(userDetails?.user_type || userDetails?.[0]?.user_type) == 'H' ? 'Head Office' : (userDetails?.user_type || userDetails?.[0]?.user_type) == 'B' ? 'Branch' : (userDetails?.user_type || userDetails?.[0]?.user_type) == 'P' ? 'PACS' : (userDetails?.user_type || userDetails?.[0]?.user_type) == 'S' ? 'SHG' : 'Head Office'} - ${userDetails?.emp_name || userDetails?.[0]?.emp_name || userDetails?.user_name || 'User'} `}
 						({userDetails?.branch_name || userDetails?.[0]?.branch_name || userDetails?.brn_name || userDetails?.brn_code || 'Head Office'})
+						{(() => {
+							const uType = userDetails?.user_type || userDetails?.[0]?.user_type;
+							const bType = userDetails?.branch_type || userDetails?.[0]?.branch_type;
+							const isSociety = uType === "P" || uType === "S" || bType === "P" || bType === "S";
+							if (!isSociety && (uType === "H" || uType === "B" || bType === "H" || bType === "B") && ccbBranchCode) {
+								return ` - ${ccbBranchCode}`;
+							}
+							return "";
+						})()}
 					</div>
 
 					{/* <div style={{alignItems:'center', display:'flex'}} className="mr-10">

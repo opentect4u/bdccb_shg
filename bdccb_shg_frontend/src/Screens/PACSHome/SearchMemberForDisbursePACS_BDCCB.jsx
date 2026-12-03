@@ -51,14 +51,14 @@ function SearchMemberForDisburseBM_BDCCB() {
 	const [searchKeywords, setSearchKeywords] = useState(() => "")
 	const [loanApplications, setLoanApplications] = useState(() => [])
 	const [copyLoanApplications, setCopyLoanApplications] = useState(() => [])
-    const [fromDate, setFromDate] = useState(() => new Date().toISOString().slice(0, 10))
+	const [fromDate, setFromDate] = useState(() => new Date().toISOString().slice(0, 10))
 	const [toDate, setToDate] = useState(() => new Date().toISOString().slice(0, 10))
 	const [disbursementStatus, setDisbursementStatus] = useState(userDetails[0]?.branch_type === 'H' ? "A" : "U");
 	// const [disbursementStatus, setDisbursementStatus] = useState("A");
 	const [branches, setBranches] = useState([])
 	const [branch_Select, setBranch_Select] = useState("");
 	const navigate = useNavigate()
-	
+
 
 
 	// const formik = useFormik({
@@ -67,9 +67,9 @@ function SearchMemberForDisburseBM_BDCCB() {
 	// 		brnch: Yup.string(),
 	// 		}),
 	// 		validateOnMount: true,
-			
+
 	// 		onSubmit: async (values) => {
-				
+
 	// 		},
 	// 	})
 
@@ -79,8 +79,8 @@ function SearchMemberForDisburseBM_BDCCB() {
 	}
 
 	useEffect(() => {
-		if(disbursementStatus != 'A'){
-		fetchApproveUapprove()
+		if (disbursementStatus != 'A') {
+			fetchApproveUapprove()
 		}
 	}, [disbursementStatus])
 
@@ -157,9 +157,9 @@ function SearchMemberForDisburseBM_BDCCB() {
 			branch_id: userDetails[0]?.brn_code,
 			approval_status: disbursementStatus,
 			loan_to: "P",
-			from_dt: disbursementStatus=='A'? fromDate:'',
-			to_dt:  disbursementStatus=='A'? toDate:'',
-			branch_type : userDetails[0]?.branch_type,
+			from_dt: disbursementStatus == 'A' ? fromDate : '',
+			to_dt: disbursementStatus == 'A' ? toDate : '',
+			branch_type: userDetails[0]?.branch_type,
 		}
 
 		const creds_HeadOffice = {
@@ -167,12 +167,12 @@ function SearchMemberForDisburseBM_BDCCB() {
 			approval_status: disbursementStatus,
 			loan_to: "P",
 			from_dt: fromDate,
-			to_dt:  toDate,
-			branch_type : userDetails[0]?.branch_type,
+			to_dt: toDate,
+			branch_type: userDetails[0]?.branch_type,
 		}
 
 		console.log(creds, 'credscredscredscreds', creds_HeadOffice);
-		
+
 
 		const tokenValue = await getLocalStoreTokenDts(navigate);
 		await axios
@@ -224,46 +224,47 @@ function SearchMemberForDisburseBM_BDCCB() {
 
 
 	const getBranchList = async (e) => {
-	setLoading(true)
+		setLoading(true)
 
-	setBranches([])
-	setBranch_Select('')
+		setBranches([])
+		setBranch_Select('')
 
-	await axios.get(`${url_bdccb}/dashboard/fetch_brn_soc_name`, {
-	params: {select_type: userDetails[0]?.branch_type}
-	})
-	.then((res) => {
+		await axios.get(`${url_bdccb}/dashboard/fetch_brn_soc_name`, {
+			params: { select_type: userDetails[0]?.branch_type }
+		})
+			.then((res) => {
 
-	if (res?.data?.success) {
+				if (res?.data?.success) {
 
-	console.log(res?.data?.data, 'fffffffffffffffffffffff');
-	setBranches(res.data.data.map((item) => ({
-	code: item.branch_id,
-	name: `${item.branch_name} (${item.branch_id})`,
-	}))
-	)
+					console.log(res?.data?.data, 'fffffffffffffffffffffff');
+					setBranches(res.data.data.map((item) => ({
+						code: item.branch_id,
+						// name: `${item.branch_name} (${item.branch_id})`,
+						name: item.branch_name,
+					}))
+					)
 
 
-	} else {
-	navigate(routePaths.LANDING)
-	localStorage.clear()
-	}
+				} else {
+					navigate(routePaths.LANDING)
+					localStorage.clear()
+				}
 
-	})
-	.catch((err) => {
-	})
+			})
+			.catch((err) => {
+			})
 
-	setLoading(false)
+		setLoading(false)
 
 	}
 
 	useEffect(() => {
 
-	if(userDetails[0]?.branch_type === 'H'){
-		getBranchList()
-	}
+		if (userDetails[0]?.branch_type === 'H') {
+			getBranchList()
+		}
 
-	fetchApproveUapprove()
+		fetchApproveUapprove()
 
 	}, [disbursementStatus])
 
@@ -280,170 +281,170 @@ function SearchMemberForDisburseBM_BDCCB() {
 			>
 				<main className="px-4 h-auto my-10 mx-32">
 
-					{userDetails[0]?.branch_type != 'H' &&(
+					{userDetails[0]?.branch_type != 'H' && (
 						<Radiobtn
-						data={userDetails[0]?.branch_type === 'H' ? options_Disburs_HeadOffice :  options_Disburs}
-						val={disbursementStatus}
-						onChangeVal={(value) => {
-							onChange(value)
-						}}
-					/>
+							data={userDetails[0]?.branch_type === 'H' ? options_Disburs_HeadOffice : options_Disburs}
+							val={disbursementStatus}
+							onChangeVal={(value) => {
+								onChange(value)
+							}}
+						/>
 					)}
-					
-						{disbursementStatus == 'A' && 
+
+					{disbursementStatus == 'A' &&
 						<div className="grid grid-cols-4 gap-4">
-						{/* <form onSubmit={formik.handleSubmit}> */}
-						<div className="mt-1">
-						<TDInputTemplateBr
-						type="date"
-						label="From Date"
-						name="from_dt"
-						formControlName={fromDate}
-						handleChange={(e) => setFromDate(e.target.value)}
-						mode={1}
-						/>
-						</div>
+							{/* <form onSubmit={formik.handleSubmit}> */}
+							<div className="mt-1">
+								<TDInputTemplateBr
+									type="date"
+									label="From Date"
+									name="from_dt"
+									formControlName={fromDate}
+									handleChange={(e) => setFromDate(e.target.value)}
+									mode={1}
+								/>
+							</div>
 
-						<div className="mt-1">
-						<TDInputTemplateBr
-						type="date"
-						label="To Date"
-						name="to_dt"
-						formControlName={toDate}
-						handleChange={(e) => setToDate(e.target.value)}
-						mode={1}
-						/>
-						</div>
-						
-						
-						{userDetails[0]?.branch_type === 'H' &&(
-						<div className="mt-2">
-						<label htmlFor="brnch" className="block text-sm font-medium text-slate-700 mb-1">
-						<strong>Choose Branches</strong>
-						</label>
+							<div className="mt-1">
+								<TDInputTemplateBr
+									type="date"
+									label="To Date"
+									name="to_dt"
+									formControlName={toDate}
+									handleChange={(e) => setToDate(e.target.value)}
+									mode={1}
+								/>
+							</div>
 
-						{/* {branch_Select} */}
-						<Select
-						showSearch
-						placeholder="Select a branch"
-						value={branch_Select || undefined}
-						style={{ width: "100%" }}
-						optionFilterProp="children"
-						onChange={(value) => {
-						setBranch_Select(value); // ✅ same as setFieldValue
-						console.log("Selected:", value);
-						}}
-						filterOption={(input, option) =>
-						option?.children?.toLowerCase().includes(input.toLowerCase())
-						}
-						>
-						<Select.Option value="" disabled>
-						Select Branches / Society
-						</Select.Option>
 
-						{branches.map((opt) => (
-						<Select.Option key={opt.code} value={opt.code}>
-						{opt.name}
-						</Select.Option>
-						))}
-						</Select>
+							{userDetails[0]?.branch_type === 'H' && (
+								<div className="mt-2">
+									<label htmlFor="brnch" className="block text-sm font-medium text-slate-700 mb-1">
+										<strong>Choose Branches</strong>
+									</label>
 
-						</div>
-						)}
+									{/* {branch_Select} */}
+									<Select
+										showSearch
+										placeholder="Select a branch"
+										value={branch_Select || undefined}
+										style={{ width: "100%" }}
+										optionFilterProp="children"
+										onChange={(value) => {
+											setBranch_Select(value); // ✅ same as setFieldValue
+											console.log("Selected:", value);
+										}}
+										filterOption={(input, option) =>
+											option?.children?.toLowerCase().includes(input.toLowerCase())
+										}
+									>
+										<Select.Option value="" disabled>
+											Select Branches / Society
+										</Select.Option>
 
-						<div className="mt-1">
-						<button
-						type="button"
-						onClick={fetchApproveUapprove}
-						className="bg-slate-700 text-white hover:bg-slate-800 p-5 mt-7 text-sm border-none rounded-lg w-30 h-10 flex justify-center items-center gap-2"
-						>
-						<SearchOutlined />
-						Search
-						</button>
-						</div>
+										{branches.map((opt) => (
+											<Select.Option key={opt.code} value={opt.code}>
+												{opt.name}
+											</Select.Option>
+										))}
+									</Select>
 
-						{/* </form> */}
+								</div>
+							)}
+
+							<div className="mt-1">
+								<button
+									type="button"
+									onClick={fetchApproveUapprove}
+									className="bg-slate-700 text-white hover:bg-slate-800 p-5 mt-7 text-sm border-none rounded-lg w-30 h-10 flex justify-center items-center gap-2"
+								>
+									<SearchOutlined />
+									Search
+								</button>
+							</div>
+
+							{/* </form> */}
 						</div>}
 
-						{userDetails[0]?.branch_type === 'H' &&(
+					{userDetails[0]?.branch_type === 'H' && (
 						<>
-						{disbursementStatus == 'R' && 
-						<div className="grid grid-cols-4 gap-4">
-						{/* <form onSubmit={formik.handleSubmit}> */}
-						<div className="mt-1">
-						<TDInputTemplateBr
-						type="date"
-						label="From Date"
-						name="from_dt"
-						formControlName={fromDate}
-						handleChange={(e) => setFromDate(e.target.value)}
-						mode={1}
-						/>
-						</div>
+							{disbursementStatus == 'R' &&
+								<div className="grid grid-cols-4 gap-4">
+									{/* <form onSubmit={formik.handleSubmit}> */}
+									<div className="mt-1">
+										<TDInputTemplateBr
+											type="date"
+											label="From Date"
+											name="from_dt"
+											formControlName={fromDate}
+											handleChange={(e) => setFromDate(e.target.value)}
+											mode={1}
+										/>
+									</div>
 
-						<div className="mt-1">
-						<TDInputTemplateBr
-						type="date"
-						label="To Date"
-						name="to_dt"
-						formControlName={toDate}
-						handleChange={(e) => setToDate(e.target.value)}
-						mode={1}
-						/>
-						</div>
-						
-						
-						{userDetails[0]?.branch_type === 'H' &&(
-						<div className="mt-2">
-						<label htmlFor="brnch" className="block text-sm font-medium text-slate-700 mb-1">
-						<strong>Choose Branches</strong>
-						</label>
+									<div className="mt-1">
+										<TDInputTemplateBr
+											type="date"
+											label="To Date"
+											name="to_dt"
+											formControlName={toDate}
+											handleChange={(e) => setToDate(e.target.value)}
+											mode={1}
+										/>
+									</div>
 
 
-						{/* {branch_Select} */}
-						<Select
-						showSearch
-						placeholder="Select a branch"
-						value={branch_Select || undefined}
-						style={{ width: "100%" }}
-						optionFilterProp="children"
-						onChange={(value) => {
-						setBranch_Select(value); // ✅ same as setFieldValue
-						console.log("Selected:", value);
-						}}
-						filterOption={(input, option) =>
-						option?.children?.toLowerCase().includes(input.toLowerCase())
-						}
-						>
-						<Select.Option value="" disabled>
-						Select Branches / Society
-						</Select.Option>
+									{userDetails[0]?.branch_type === 'H' && (
+										<div className="mt-2">
+											<label htmlFor="brnch" className="block text-sm font-medium text-slate-700 mb-1">
+												<strong>Choose Branches</strong>
+											</label>
 
-						{branches.map((opt) => (
-						<Select.Option key={opt.code} value={opt.code}>
-						{opt.name}
-						</Select.Option>
-						))}
-						</Select>
 
-						</div>
-						)}
+											{/* {branch_Select} */}
+											<Select
+												showSearch
+												placeholder="Select a branch"
+												value={branch_Select || undefined}
+												style={{ width: "100%" }}
+												optionFilterProp="children"
+												onChange={(value) => {
+													setBranch_Select(value); // ✅ same as setFieldValue
+													console.log("Selected:", value);
+												}}
+												filterOption={(input, option) =>
+													option?.children?.toLowerCase().includes(input.toLowerCase())
+												}
+											>
+												<Select.Option value="" disabled>
+													Select Branches / Society
+												</Select.Option>
 
-						<div className="mt-1">
-						<button
-						type="button"
-						onClick={fetchApproveUapprove}
-						className="bg-slate-700 text-white hover:bg-slate-800 p-5 mt-7 text-sm border-none rounded-lg w-30 h-10 flex justify-center items-center gap-2"
-						>
-						<SearchOutlined />
-						Search
-						</button>
-						</div>
+												{branches.map((opt) => (
+													<Select.Option key={opt.code} value={opt.code}>
+														{opt.name}
+													</Select.Option>
+												))}
+											</Select>
 
-						{/* </form> */}
-						</div>}
+										</div>
+									)}
+
+									<div className="mt-1">
+										<button
+											type="button"
+											onClick={fetchApproveUapprove}
+											className="bg-slate-700 text-white hover:bg-slate-800 p-5 mt-7 text-sm border-none rounded-lg w-30 h-10 flex justify-center items-center gap-2"
+										>
+											<SearchOutlined />
+											Search
+										</button>
+									</div>
+
+									{/* </form> */}
+								</div>}
 						</>
-						)}
+					)}
 
 
 					<motion.section
@@ -457,15 +458,15 @@ function SearchMemberForDisburseBM_BDCCB() {
 										 md:flex-row items-center justify-between space-y-3 md:space-y-0 md:space-x-4 p-1.5`}
 						>
 							<div className="w-full flex flex-row-reverse justify-between items-center mx-4">
-								{userDetails[0]?.branch_type != 'H' &&(
-								<button
-									className="bg-slate-100 p-3 h-11 rounded-full float-right text-center ml-3"
-									onClick={() => {
-										navigate(`/homepacs/disburseloan/0`)
-									}}
-								>
-									<PlusOutlined className="text-xl" />
-								</button>
+								{userDetails[0]?.branch_type != 'H' && (
+									<button
+										className="bg-slate-100 p-3 h-11 rounded-full float-right text-center ml-3"
+										onClick={() => {
+											navigate(`/homepacs/disburseloan/0`)
+										}}
+									>
+										<PlusOutlined className="text-xl" />
+									</button>
 								)}
 								{/* {showSearch && ( */}
 								<div className="relative w-full">
