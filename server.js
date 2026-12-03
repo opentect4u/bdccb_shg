@@ -172,7 +172,7 @@ app.post("/v1/login", async (req, res) => {
     }
 
     // FETCH USER
-    let select = `a.user_id emp_id,a.user_name emp_name,a.designation,a.brn_code,a.user_type,a.phone_mobile,a.active_flag,a.password,a.session_id,b.branch_name,b.block_id as org_block_id,b.branch_type,c.tenant_id,c.tenant_name,d.dist_id,e.dist_name,f.sb_ac_no`;
+    let select = `a.user_id emp_id,a.user_name emp_name,a.designation,a.brn_code,a.user_type,a.phone_mobile,a.active_flag,a.password,a.session_id,b.branch_name,b.block_id as org_block_id,b.branch_type,b.ccb_branch_code,c.tenant_id,c.tenant_name,d.dist_id,e.dist_name,f.sb_ac_no`;
 
     // let table_name = `bdccb.md_user a LEFT JOIN public.md_branch b ON a.brn_code = b.branch_id
     //   LEFT JOIN public.md_tenant c ON a.tenant_id = c.tenant_id
@@ -224,12 +224,13 @@ app.post("/v1/login", async (req, res) => {
     let final_branch_name = userData.branch_name;
     let final_block_id = userData.org_block_id;
     let final_branch_type = userData.branch_type;
+    let final_ccb_branch_code = userData.ccb_branch_code;
 
     // If Head Office user → use frontend branch
     if (user_type === 'H' && branch_id) {
 
       const branch_dt = await db_Select(
-        "branch_id, branch_name, block_id, branch_type",
+        "branch_id, branch_name, block_id, branch_type, ccb_branch_code",
         "public.md_branch",
         `branch_id = '${branch_id}'`,
         null
@@ -246,6 +247,7 @@ app.post("/v1/login", async (req, res) => {
       final_branch_name = branch_dt.msg[0].branch_name;
       final_block_id = branch_dt.msg[0].block_id;
       final_branch_type = branch_dt.msg[0].branch_type;
+      final_ccb_branch_code = branch_dt.msg[0].ccb_branch_code;
     }
 
     const jwtToken = await createToken(userData);
@@ -272,6 +274,7 @@ app.post("/v1/login", async (req, res) => {
       brn_block_id: final_block_id,
       branch_name: final_branch_name,
       branch_type: final_branch_type,
+      ccb_branch_code: final_ccb_branch_code,
       user_type: userData.user_type,
       phone_mobile: userData.phone_mobile,
       active_flag: userData.active_flag,
